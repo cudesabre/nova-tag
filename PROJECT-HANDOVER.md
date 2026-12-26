@@ -18,6 +18,9 @@ Windows 11 is the primary current validation platform. Linux and Docker are futu
 ## 2. Public repository and privacy status
 
 - The public repository is separate from the existing private development repository.
+- The first source audit pass identified a real local staging path in the private README. It will be replaced with a generic example in the public snapshot; the private README will not be modified for this transfer.
+- The known run report `NovaTagger-after-latest-run.txt` contains private music-library diagnostics and is explicitly excluded.
+- The upstream `wschott/apit` repository currently has no LICENSE/COPYING/NOTICE file and GitHub reports no declared repository licence. The private project metadata also declares no licence. Because this project contains code derived from Apit, this is a publication gate: do not redistribute upstream-derived source publicly until the rights to do so are clarified (for example, written permission from the upstream copyright holder or other appropriate legal clearance).
 - No application source, diagnostic reports, audio, artwork cache, runtime state, local configuration, or private Git history has been copied here.
 - The source transfer is deliberately held until a thorough privacy audit is complete.
 - The private repository must remain private and unchanged by the public transfer.
@@ -97,13 +100,14 @@ Milestones are ordered by dependency and risk. Estimates are rough engineering e
 **Status: NOT STARTED; blocks public source import. Estimate: 3–6 hours.**
 
 - Review the complete source tree and every candidate file for personal information, secrets, local paths, private diagnostic data, and generated/runtime artifacts.
+- Resolve the upstream Apit licensing/redistribution question before publishing any upstream-derived source.
 - Review text, fixtures, comments, documentation, configuration, dependency files, and relevant Git metadata.
 - Exclude private run reports and all user-specific media/library data.
 - Create a sanitized source snapshot and publish it with fresh Git history.
 - Keep the private repository unchanged and private.
 - Search the resulting public tree again for sensitive strings.
 
-**Acceptance:** Only reviewed project source and sanitized project documentation are public; no private history or personal diagnostic material is present.
+**Acceptance:** Only reviewed project source and sanitized project documentation are public; no private history or personal diagnostic material is present; and redistribution rights for upstream-derived code have been clarified before source publication.
 
 ### Milestone 2 — Reproduce and trace metadata serialization failures
 **Status: CRITICAL / BLOCKING. Estimate: 4–8 hours.**
@@ -259,6 +263,8 @@ Some implementations have failed the latest real-file validation. Treat them as 
 - MusicBrainz temporarily returned HTTP 503 during the observed run; previously cached structured credits were used. Network failure must not cause artist-credit data to be guessed or silently replaced with incomplete data.
 - Automated CI previously passed on Python 3.12–3.15 for the then-current private source. This does not prove that the real-file bugs are fixed or validate Windows installation/Navidrome display.
 - The public repository currently does not contain application source.
+- The initial privacy scan found one local staging path in the private README; the public copy must use a generic path. The known real-run diagnostic report is excluded.
+- The upstream Apit repository currently has no declared licence or licence file. Public redistribution of derived source must wait for rights clarification.
 
 ## 10. Immediate next steps
 
