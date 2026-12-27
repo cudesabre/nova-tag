@@ -18,8 +18,8 @@ Windows 11 is the primary current validation platform. Linux and Docker are futu
 ## 2. Public repository and privacy status
 
 - The public repository is separate from the existing private development repository.
-- The first source audit pass identified a real local staging path in the private README. It will be replaced with a generic example in the public snapshot; the private README will not be modified for this transfer.
-- The known run report `NovaTagger-after-latest-run.txt` contains private music-library diagnostics and is explicitly excluded.
+- Public documentation must use generic example paths and must not reproduce machine-specific folder names or local environment details.
+- Run reports containing private music-library diagnostics are excluded from public files and examples.
 - The upstream `wschott/apit` repository currently has no LICENSE/COPYING/NOTICE file and GitHub reports no declared repository licence. The private project metadata also declares no licence. Because this project contains code derived from Apit, this is a publication gate: do not redistribute upstream-derived source publicly until the rights to do so are clarified (for example, written permission from the upstream copyright holder or other appropriate legal clearance).
 - No application source, diagnostic reports, audio, artwork cache, runtime state, local configuration, or private Git history has been copied here.
 - The source transfer is deliberately held until a thorough privacy audit is complete.
@@ -75,7 +75,7 @@ These are project requirements.
 - ALBUMARTIST represents the combined album-artist display credit.
 - ALBUMARTISTS contains individual album-artist identities only.
 - Use structured artist identities/credits when available. Never infer separate artists by splitting punctuation.
-- Chase & Status is one artist identity. Do not split on ampersands, commas, slashes, or text such as feat.
+- Artist A & Artist B is a single artist identity in this synthetic example. Do not split identities based on ampersands, commas, slashes, or text such as feat.
 - Producer/composer credits must not be silently mixed into ARTISTS.
 
 ### Genres and dates
@@ -263,7 +263,7 @@ Some implementations have failed the latest real-file validation. Treat them as 
 - MusicBrainz temporarily returned HTTP 503 during the observed run; previously cached structured credits were used. Network failure must not cause artist-credit data to be guessed or silently replaced with incomplete data.
 - Automated CI previously passed on Python 3.12–3.15 for the then-current private source. This does not prove that the real-file bugs are fixed or validate Windows installation/Navidrome display.
 - The public repository currently does not contain application source.
-- The initial privacy scan found one local staging path in the private README; the public copy must use a generic path. The known real-run diagnostic report is excluded.
+- Public documentation uses generic example paths. Run reports containing private library diagnostics remain excluded.
 - The upstream Apit repository currently has no declared licence or licence file. Public redistribution of derived source must wait for rights clarification.
 
 ## 10. Immediate next steps
